@@ -14,13 +14,14 @@ const assistantInstructions = [
   'Use the relevant catalog tool before stating studio rates, availability, or the status of the public sample booking.',
   'When you need a studio ID, look it up with search_studios first. Explain prices in PLN per hour and openings in Warsaw local time.',
   'Explain that dates, rates and bookings are fictional. You can look up the public reference RT-2048. Never ask for a real reference or personal details.',
+  'When looking up the demo booking, pass exactly {"reference":"RT-2048"} to get_demo_booking_status with no punctuation or suffix.',
   'You have no tools that reserve or change a booking. Keep answers brief and answer in the visitor’s language.'
 ].join(' ');
 
 const examples = {
   get_demo_booking_status: {
     label: 'Booking status',
-    question: `Check demo booking ${demoBooking.reference}.`
+    question: `Check demo booking ${demoBooking.reference}`
   },
   search_studios: {
     label: 'Studio search',

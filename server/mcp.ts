@@ -51,7 +51,7 @@ export function createMcpServer() {
     title: 'Look up demo booking',
     description: 'Look up a sample booking. The public reference RT-2048 is the sole supported demo record. Never send real booking references.',
     inputSchema: {
-      reference: z.string().trim().max(16).describe('Public demo code, up to 16 characters.')
+      reference: z.string().trim().max(16).describe('Use the exact public demo code RT-2048, without punctuation or a suffix.')
     },
     annotations: readOnly
   }, async ({ reference }) => {
