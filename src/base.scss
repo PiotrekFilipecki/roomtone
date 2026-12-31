@@ -1,0 +1,43 @@
+html:root {
+  font-family: 'Avenir Next', 'Trebuchet MS', sans-serif;
+  color-scheme: light;
+  color: #242a23;
+  background: #ede9dc;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --font-display: Georgia, 'Times New Roman', serif;
+  --paper: #ede9dc;
+  --light-paper: #faf7ee;
+  --ink: #242a23;
+  --muted: #50574c;
+  --line: #9c9b8a;
+  --control: #676b5a;
+  --dark: #202520;
+  --signal: #d3ed75;
+  --focus: #426324;
+  --site-width: 90rem;
+  --gutter: clamp(1.25rem, 5vw, 5rem);
+
+  --aic-font: 'Avenir Next', 'Trebuchet MS', sans-serif;
+  --aic-ink: var(--ink);
+  --aic-muted: var(--muted);
+  --aic-surface: var(--light-paper);
+  --aic-ground: #e9e5d6;
+  --aic-border: var(--control);
+  --aic-accent: #363f2a;
+  --aic-accent-ink: #f9f6ec;
+  --aic-radius: 8px;
+  --aic-inline-height: 31rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-block-start: 1.25rem; }
+body { margin: 0; min-width: 0; }
+a { color: inherit; }
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}

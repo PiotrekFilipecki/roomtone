@@ -1,0 +1,9 @@
+roomtone.proto.piotrfilipecki.com {
+	import app
+	@tools path /api/mcp
+	# The three read tools accept short JSON inputs. 32 KB leaves room for MCP metadata and bounds public uploads.
+	request_body @tools {
+		max_size 32KB
+	}
+	reverse_proxy roomtone:4173
+}

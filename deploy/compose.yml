@@ -1,0 +1,16 @@
+services:
+  app:
+    image: ${ROOMTONE_IMAGE:-roomtone:local}
+    container_name: roomtone
+    restart: unless-stopped
+    environment:
+      ROOMTONE_ORIGIN: ${ROOMTONE_ORIGIN:-https://roomtone.proto.piotrfilipecki.com}
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    # Same 256 MiB budget as the existing NIWWTS prototype, for one Node process.
+    mem_limit: 256m
+    networks: [web]
+networks:
+  web:
+    external: true
