@@ -1,6 +1,7 @@
 import { lazy, Suspense, useRef, useState } from 'react';
 import { demoDays, roomAvailability, searchStudios, sessionTypes } from './catalog.ts';
 import type { SessionType, Studio } from './catalog.ts';
+import mixingConsole from './assets/mixing-console.webp';
 import styles from './App.module.scss';
 
 const StudioChat = lazy(() => import('./StudioChat.tsx'));
@@ -59,7 +60,7 @@ export function App() {
           </a>
           <nav aria-label="Main navigation">
             <a href="#studios">Studios</a>
-            <a href="#ask">Ask Roomtone <span aria-hidden="true">↗</span></a>
+            <a className={styles.chatLink} href="#ask">Ask Roomtone <span aria-hidden="true">↘</span></a>
           </nav>
         </div>
       </header>
@@ -67,14 +68,10 @@ export function App() {
         <div className={styles.cover}>
           <div className={styles.coverBody}>
             <p className={styles.eyebrow}>Kraków recording studios</p>
-            <h1>Find your room<span>.</span></h1>
-            <p>Find a room for your next take. Compare rates, check studio gear and see sample session times in Kraków.</p>
+            <h1>Find your <em>room.</em></h1>
+            <p>Compare rates, check studio gear and see sample session times.</p>
           </div>
-          <div className={styles.meter} aria-hidden="true">
-            <div className={styles.meterGrid}>
-              <div /><div /><div /><div /><div /><div />
-            </div>
-          </div>
+          <img className={styles.coverImage} src={mixingConsole} alt="" width={1360} height={766} fetchPriority="high" />
         </div>
         <div className={styles.directory}>
           <section id="studios" aria-labelledby="studios-title" className={styles.catalog}>
@@ -109,15 +106,20 @@ export function App() {
             )}
           </section>
           <section id="ask" className={styles.chat} aria-labelledby="chat-title">
-            <div className={styles.sectionHeading}>
+            <div className={styles.chatHeading}>
               <h2 id="chat-title">Ask Roomtone</h2>
+              <p>
+                {import.meta.env.VITE_TENSORPASS_SITE_KEY
+                  ? 'Try the chat for free without signing in or installing AI Wallet.'
+                  : 'Connect an AI account to use the chat.'}
+              </p>
             </div>
             <div className={styles.chatFrame}>
               <Suspense fallback={<p role="status" className={styles.chatLoading}>Loading studio chat…</p>}>
                 <StudioChat />
               </Suspense>
             </div>
-            <p className={styles.demoNote}>Use your own AI account. Studio listings and booking data are fictional.</p>
+            <p className={styles.demoNote}>Studio listings and booking data are fictional.</p>
           </section>
         </div>
       </main>
