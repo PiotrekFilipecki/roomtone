@@ -8,7 +8,7 @@ Commands `npm run dev`, `npm run typecheck`, `npm run lint`, `npm test`, `npm ru
 
 ## Design lock · 2026-12-31
 
-Analog studio session sheets. Baskerville display, Avenir Next body, Menlo for rates and times. Warm paper, graphite and a vermilion accent. An asymmetric photo and type cover sits above a ruled studio list and the darker console-style chat header. Layout variance 7/10, motion 1/10, density 5/10. Keep short functional labels and visible keyboard focus.
+Recording-session photography and a working studio index. Zawieja and One Take inform the image crops and charcoal stage. Telepathic Instruments informs the relationship between scene color and controls. Epidemic Sound informs the searchable rows with thumbnails and rates. Use Instrument Sans throughout with Menlo for figures, locally bundled font files and OFL license. Ember orange marks actions on charcoal and ink-blue surfaces. Keep the guest chat beside the catalog on desktop and directly reachable from the header on narrow screens. Layout variance 7/10, motion 1/10, density 6/10.
 
 ## Status · 2026-12-31
 

@@ -28,9 +28,9 @@ export default function StudioChat() {
         toolImages={false}
         attachments={{ images: false, files: false, voice: false }}
         suggestions={[
+          `Check demo booking ${sampleBookingReference}`,
           'Find a vocal booth under 150 PLN per hour',
-          'When is Brick Room available?',
-          `Check demo booking ${sampleBookingReference}`
+          'When is Brick Room available?'
         ]}
         toolLabels={{
           search_studios: 'Searching studios',
