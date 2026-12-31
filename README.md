@@ -1,6 +1,6 @@
 # Roomtone
 
-Roomtone is a fictional Kraków recording studio directory. Browse rooms by gear or session type, open a listing to see sample session times, or ask the TensorPass chat to look up catalog data. Try booking reference `RT-2048`.
+Roomtone demonstrates an AI chat that reads site data. On the [live demo](https://roomtone.proto.piotrfilipecki.com/), pick booking status, studio search or availability and send the sample question. Compare the answer with the source record and open **View MCP response** to inspect the returned JSON. The chat can also take a question you write yourself.
 
 ## Run locally
 
@@ -16,7 +16,7 @@ The catalog works on its own. To run a live AI conversation on localhost, connec
 
 ## MCP tools
 
-The React chat is `AiChatInline` from `@tensorpass/aiconnect-react`. It uses the official TensorPass SDK and connects to the Node MCP server at `/api/mcp` over Streamable HTTP. All three tools read the same fictional fixtures as the frontend.
+The React chat is `AiChatInline` from `@tensorpass/aiconnect-react`. It uses the official TensorPass SDK and connects to the Node MCP server at `/api/mcp` over Streamable HTTP. All three tools read the same fictional Kraków studio data as the frontend. The public site key enables a few guest answers without AI Wallet or sign-in. Visitors can also use their own AI subscription through AI Wallet.
 
 | Tool | Example arguments |
 | --- | --- |

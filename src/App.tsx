@@ -1,10 +1,11 @@
 import { lazy, Suspense, useRef, useState } from 'react';
 import { demoDays, roomAvailability, searchStudios, sessionTypes } from './catalog.ts';
 import type { SessionType, Studio } from './catalog.ts';
-import vocalTake from './assets/vocal-take.webp';
 import styles from './App.module.scss';
 
 const StudioChat = lazy(() => import('./StudioChat.tsx'));
+const repository = 'https://github.com/PiotrekFilipecki/roomtone';
+const source = `${repository}/blob/demo-tensorpass`;
 
 const dateLabel = new Intl.DateTimeFormat('en-GB', {
   weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC'
@@ -13,9 +14,8 @@ const dateLabel = new Intl.DateTimeFormat('en-GB', {
 function StudioRow({ studio, date }: { studio: Studio; date: string }) {
   return (
     <li>
-      <details className={styles.studio} data-room={studio.id}>
+      <details className={styles.studio}>
         <summary className={styles.studioSummary}>
-          <span className={styles.roomPhoto} aria-hidden="true" />
           <div>
             <span className={styles.studioName}>{studio.name}</span>
             <span className={styles.location}>{studio.district} · {studio.sessions.join(' / ')}</span>
@@ -52,30 +52,51 @@ export function App() {
 
   return (
     <>
-      <a className={styles.skipLink} href="#main">Skip to the directory</a>
+      <a className={styles.skipLink} href="#main">Skip to the demo</a>
       <header className={styles.header}>
         <div className={styles.headerInner}>
           <a className={styles.wordmark} href="/">
-            <span className={styles.brandSignal} aria-hidden="true"><i /><i /><i /><i /></span>
+            <span className={styles.brandSignal} aria-hidden="true"><i /><i /><i /></span>
             Roomtone
           </a>
           <nav aria-label="Main navigation">
-            <a href="#studios">Studios</a>
-            <a className={styles.chatLink} href="#ask">Ask Roomtone <span aria-hidden="true">↘</span></a>
+            <a href="#ask">Live demo</a>
+            <a href="#studios">Studio data</a>
+            <a href={repository}>Code <span aria-hidden="true">↗</span></a>
           </nav>
         </div>
       </header>
-      <main id="main" tabIndex={-1} className={styles.directory}>
-        <div className={styles.mainColumn}>
-          <div className={styles.cover}>
-            <img className={styles.coverImage} src={vocalTake} alt="" width={1440} height={811} fetchPriority="high" />
-            <div className={styles.coverBody}>
-              <p className={styles.eyebrow}>Kraków, Poland</p>
-              <h1>Recording<br />rooms.</h1>
-            </div>
+      <main id="main" tabIndex={-1} className={styles.main}>
+        <div className={styles.masthead}>
+          <div>
+            <p className={styles.eyebrow}>TensorPass + Node.js MCP</p>
+            <h1>Test the studio chat.</h1>
+            <p className={styles.lead}>Send a sample question and see what the chat retrieves from Roomtone’s studio data.</p>
           </div>
-          <section id="studios" aria-labelledby="studios-title" className={styles.catalog}>
-            <h2 id="studios-title" className={styles.visuallyHidden}>Studio directory</h2>
+          <aside className={styles.connection} aria-label="Demo source code">
+            <a href={`${source}/src/StudioChat.tsx`}>
+              <span>React</span>
+              <strong>TensorPass chat</strong>
+              <span className={styles.sourceArrow} aria-hidden="true">↗</span>
+            </a>
+            <a href={`${source}/server/mcp.ts`}>
+              <span>Node.js</span>
+              <strong>MCP server</strong>
+              <span className={styles.sourceArrow} aria-hidden="true">↗</span>
+            </a>
+          </aside>
+        </div>
+        <section id="ask" className={styles.demo} aria-label="Live TensorPass demo">
+          <Suspense fallback={<p role="status" className={styles.chatLoading}>Loading live chat…</p>}>
+            <StudioChat />
+          </Suspense>
+        </section>
+        <section id="studios" aria-labelledby="studios-title" className={styles.catalog}>
+          <div className={styles.catalogIntro}>
+            <h2 id="studios-title">Studio data</h2>
+            <p>These are the fictional Kraków studio records the chat can read through MCP.</p>
+          </div>
+          <div>
             <div className={styles.filters}>
               <label>
                 <span>Search studios</span>
@@ -102,23 +123,7 @@ export function App() {
                 <button type="button" onClick={clearFilters}>Clear filters</button>
               </div>
             )}
-          </section>
-        </div>
-        <section id="ask" className={styles.chat} aria-labelledby="chat-title">
-          <div className={styles.chatHeading}>
-            <h2 id="chat-title">Ask Roomtone</h2>
-            <p>
-              {import.meta.env.VITE_TENSORPASS_SITE_KEY
-                ? 'Try the chat for free without signing in or installing AI Wallet.'
-                : 'Connect an AI account to use the chat.'}
-            </p>
           </div>
-          <div className={styles.chatFrame}>
-            <Suspense fallback={<p role="status" className={styles.chatLoading}>Loading studio chat…</p>}>
-              <StudioChat />
-            </Suspense>
-          </div>
-          <p className={styles.demoNote}>Studio listings and booking data are fictional.</p>
         </section>
       </main>
       <footer className={styles.footer}>

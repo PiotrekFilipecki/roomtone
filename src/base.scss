@@ -1,6 +1,14 @@
 @font-face {
-  font-family: 'Instrument Sans';
-  src: url('./assets/fonts/instrument-sans-ext.woff2') format('woff2');
+  font-family: 'Fahkwang';
+  src: url('./assets/fonts/fahkwang-600.woff2') format('woff2');
+  font-display: swap;
+  font-style: normal;
+  font-weight: 600;
+}
+
+@font-face {
+  font-family: 'Atkinson Hyperlegible Next';
+  src: url('./assets/fonts/atkinson-next-ext.woff2') format('woff2');
   font-display: swap;
   font-style: normal;
   font-weight: 400 700;
@@ -8,8 +16,8 @@
 }
 
 @font-face {
-  font-family: 'Instrument Sans';
-  src: url('./assets/fonts/instrument-sans.woff2') format('woff2');
+  font-family: 'Atkinson Hyperlegible Next';
+  src: url('./assets/fonts/atkinson-next.woff2') format('woff2');
   font-display: swap;
   font-style: normal;
   font-weight: 400 700;
@@ -17,43 +25,42 @@
 }
 
 html:root {
-  font-family: 'Instrument Sans', 'Avenir Next', 'Trebuchet MS', sans-serif;
-  color-scheme: dark;
-  color: #f3f0e9;
-  background: #15171b;
+  font-family: 'Atkinson Hyperlegible Next', 'Avenir Next', 'Trebuchet MS', sans-serif;
+  color-scheme: light;
+  color: #261c30;
+  background: #f6f2fa;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
+  --font-display: 'Fahkwang', 'Avenir Next', 'Trebuchet MS', sans-serif;
   --font-data: 'SF Mono', Menlo, Consolas, monospace;
-  --ground: #15171b;
-  --surface: #1c232b;
-  --raised: #252e38;
-  --ink: #f3f0e9;
-  --muted: #c1bdc0;
-  --line: #444752;
-  --control: #848492;
-  --ember: #ff765e;
-  --on-ember: #200c0a;
-  --focus: #ffa08e;
-  --site-width: 90rem;
+  --paper: #f6f2fa;
+  --surface: #fffdf9;
+  --ink: #261c30;
+  --muted: #5a4f66;
+  --line: #b5a8c0;
+  --control: #7b698b;
+  --plum: #342448;
+  --lavender: #e5dcf2;
+  --gold: #ffda6c;
+  --focus: #624498;
+  --site-width: 88rem;
   --gutter: clamp(1rem, 3.8vw, 4rem);
 
   --aic-font: inherit;
   --aic-ink: var(--ink);
   --aic-muted: var(--muted);
   --aic-surface: var(--surface);
-  --aic-ground: var(--ground);
+  --aic-ground: var(--lavender);
   --aic-border: var(--line);
-  --aic-accent: var(--ember);
-  --aic-accent-ink: var(--on-ember);
+  --aic-accent: var(--plum);
+  --aic-accent-ink: var(--surface);
   --aic-focus: var(--focus);
-  --aic-danger: #ff9a89;
   --aic-field-edge: var(--control);
-  --aic-cyan: var(--ember);
-  --aic-cyan-soft: #ff9b8a;
-  --aic-cyan-faint: #472e2c;
-  --aic-halo: #362528;
+  --aic-cyan: #624498;
+  --aic-cyan-soft: #785aba;
+  --aic-cyan-faint: #ece3fa;
   --aic-radius: 6px;
-  --aic-inline-height: 31rem;
+  --aic-inline-height: 24rem;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -63,7 +70,7 @@ a { color: inherit; }
 button, input, select { font: inherit; }
 button { cursor: pointer; }
 
-::selection { color: var(--on-ember); background: var(--ember); }
+::selection { color: var(--ink); background: var(--gold); }
 
 :focus-visible {
   outline: 3px solid var(--focus);

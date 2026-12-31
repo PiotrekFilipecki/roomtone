@@ -1,6 +1,6 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
-import { demoDays, roomAvailability, sampleBookingReference, searchStudios, sessionTypes, studios, timeZone } from '../src/catalog.ts';
+import { demoBooking, demoDays, roomAvailability, searchStudios, sessionTypes, studios, timeZone } from '../src/catalog.ts';
 
 const readOnly = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
 const result = (value: object) => ({ content: [{ type: 'text' as const, text: JSON.stringify(value) }] });
@@ -55,8 +55,8 @@ export function createMcpServer() {
     },
     annotations: readOnly
   }, async ({ reference }) => {
-    if (reference.toUpperCase() !== sampleBookingReference) return error('No matching demo booking. Try RT-2048.');
-    return result({ reference: sampleBookingReference, studio: 'Close Mic', status: 'confirmed', session: 'Vocals', demo: true });
+    if (reference.toUpperCase() !== demoBooking.reference) return error(`No matching demo booking. Try ${demoBooking.reference}.`);
+    return result(demoBooking);
   });
 
   return server;

@@ -1,5 +1,8 @@
 export const timeZone = 'Europe/Warsaw';
 export const sampleBookingReference = 'RT-2048';
+export const demoBooking = {
+  reference: sampleBookingReference, studio: 'Close Mic', status: 'confirmed', session: 'Vocals', demo: true
+};
 export const sessionTypes = ['Vocals', 'Live band', 'Mixing', 'Podcast'] as const;
 export type SessionType = typeof sessionTypes[number];
 

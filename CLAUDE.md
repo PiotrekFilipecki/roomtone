@@ -8,10 +8,10 @@ Commands `npm run dev`, `npm run typecheck`, `npm run lint`, `npm test`, `npm ru
 
 ## Design lock · 2026-12-31
 
-Recording-session photography and a working studio index. Zawieja and One Take inform the image crops and charcoal stage. Telepathic Instruments informs the relationship between scene color and controls. Epidemic Sound informs the searchable rows with thumbnails and rates. Use Instrument Sans throughout with Menlo for figures, locally bundled font files and OFL license. Ember orange marks actions on charcoal and ink-blue surfaces. Keep the guest chat beside the catalog on desktop and directly reachable from the header on narrow screens. Layout variance 7/10, motion 1/10, density 6/10.
+Lead with the live TensorPass and MCP test. Use Fahkwang for display, Atkinson Hyperlegible Next for the interface and Menlo for tool metadata. Fonts are self-hosted with OFL licenses. Use plum for the source record, light lavender for the chat and gold for the send action. No generated photography. Keep the three example questions and the current data sample beside the real chat. Layout variance 6/10, motion 1/10, density 6/10.
 
 ## Status · 2026-12-31
 
-The public demo is deployed. Live answers using the booking MCP tool were verified through AI Wallet and in a guest browser without AI Wallet. The chat header describes guest access in builds with a site key. Tests call the real MCP endpoint using `McpToolSource`.
+The public demo supports AI Wallet and guest answers. The test panel sends three curated questions through the actual SDK and renders MCP JSON from the completed turn. The source record previews the selected example from the shared fixtures. Tests call the real MCP endpoint using `McpToolSource`.
 
 The VPS deployment uses a dedicated Docker container on the existing `web` network, a single Caddy virtual host and an image tagged by Git revision. Pass the public `VITE_TENSORPASS_SITE_KEY` when building the production image. The application adds no new billed service.
